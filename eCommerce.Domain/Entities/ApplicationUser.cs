@@ -18,9 +18,9 @@ public class ApplicationUser
     public string Email { get; private set; }
 
     /// <summary>
-    /// Gets the password of the user.
+    /// Gets the password hash of the user.
     /// </summary>
-    public string Password { get; private set; }
+    public string PasswordHash { get; private set; }
 
     /// <summary>
     /// Gets the full name of the user.
@@ -30,17 +30,18 @@ public class ApplicationUser
     /// <summary>
     /// Gets the gender of the user.
     /// </summary>
-    public GenderOptions Gender { get; private set; }
+    public string Gender { get; private set; }
 
     /// <summary>
     /// Creates a new user with the specified details.
     /// </summary>
-    public static ApplicationUser New(string email, string password, string personName, GenderOptions gender)
+    public static ApplicationUser New(string email, string passwordHash, string personName, string gender)
         => new()
         {
+            
             Id = Guid.NewGuid(),
             Email = email,
-            Password = password,
+            PasswordHash = passwordHash,
             PersonName = personName,
             Gender = gender
         };
@@ -48,12 +49,12 @@ public class ApplicationUser
     /// <summary>
     /// Reconstructs a user with the specified details (e.g., when loading from storage).
     /// </summary>
-    public static ApplicationUser Restore(Guid id, string email, string password, string personName, GenderOptions gender)
+    public static ApplicationUser Restore(Guid id, string email, string passwordHash, string personName, string gender)
     => new()
     {
         Id = id,
         Email = email,
-        Password = password,
+        PasswordHash = passwordHash,
         PersonName = personName,
         Gender = gender
     };

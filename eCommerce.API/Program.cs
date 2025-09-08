@@ -1,3 +1,4 @@
+using eCommerce.API.Extensions;
 using eCommerce.API.Middlewares;
 using eCommerce.Application;
 using eCommerce.Infrastructure;
@@ -8,9 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add Application and Infrastructure services
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
+builder.Services.AddPostgres(builder.Configuration);
 
 // Add controllers
-// TODO: Test if serializer is neccessary
 builder.Services.AddControllers()
     .AddJsonOptions(options 
         => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));

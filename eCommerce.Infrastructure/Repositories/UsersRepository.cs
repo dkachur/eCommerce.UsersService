@@ -1,22 +1,39 @@
-﻿using eCommerce.Application.RepositoryContracts;
+﻿using Dapper;
+using eCommerce.Application.RepositoryContracts;
 using eCommerce.Domain.Entities;
-using eCommerce.Domain.Enums;
+using eCommerce.Infrastructure.DbContext;
 
 namespace eCommerce.Infrastructure.Repositories;
 public class UsersRepository : IUsersRepository
 {
-    public async Task<ApplicationUser?> AddUser(ApplicationUser user)
+    private readonly DapperDbContext _dbContext;
+
+    public UsersRepository(DapperDbContext dbContext)
     {
-        return user;
+        _dbContext = dbContext;
     }
 
-    public async Task<ApplicationUser?> GetUser(string email, string password)
+    public async Task<ApplicationUser?> AddUser(ApplicationUser user)
     {
-        return ApplicationUser.New(
-            email, 
-            password, 
-            "Britney", 
-            GenderOptions.Male);
+        string query = """
+            INSERT INTO public.users
+            (id, email, password_hash, person_name, gender)
+            VALUES(@Id, @Email, @PasswordHash, @PersonName, @Gender)
+            """;
+
+        int rowsAffected = await _dbContext.DbConnection.ExecuteAsync(query, user);
+        return rowsAffected > 0 ? user : null;
+    }
+
+    public async Task<ApplicationUser?> GetUser(string email)
+    {
+        string query = """
+            SELECT * FROM public.users
+            WHERE email=@Email
+            """;
+
+        var user = await _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, new { Email = email });
+        return user;
     }
 }
 

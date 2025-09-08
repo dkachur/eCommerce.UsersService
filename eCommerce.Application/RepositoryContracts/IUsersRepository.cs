@@ -18,7 +18,6 @@ public interface IUsersRepository
     /// Retrieves a application user object with specified email and password.
     /// </summary>
     /// <param name="email">A user email address.</param>
-    /// <param name="password">A user password.</param>
     /// <returns>The <see cref="ApplicationUser"/> object if found; otherwise, <c>null</c>.</returns>
-    Task<ApplicationUser?> GetUser(string email, string password);
+    Task<ApplicationUser?> GetUser(string email);
 }

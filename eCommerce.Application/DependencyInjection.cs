@@ -15,6 +15,7 @@ public static class DependencyInjection
     {
         // TODO: Add services to the IoC container
         services.AddTransient<IUsersService, UsersService>();
+        services.AddTransient<IPasswordHasher, BcryptPasswordHasher>();
 
         return services;
     }

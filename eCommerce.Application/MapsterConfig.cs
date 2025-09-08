@@ -1,5 +1,6 @@
 ﻿using eCommerce.Application.DTOs;
 using eCommerce.Domain.Entities;
+using eCommerce.Domain.Enums;
 using Mapster;
 
 namespace eCommerce.Application;
@@ -16,7 +17,14 @@ internal class MapsterConfig : IRegister
                 src.Email,
                 src.Password,
                 src.PersonName,
-                src.Gender));
+                src.Gender.ToString()));
 
+        config.NewConfig<ApplicationUser, AuthenticationDTO>()
+            .ConstructUsing(src => new AuthenticationDTO(
+                src.Id,
+                src.Email,
+                src.PersonName,
+                Enum.Parse<GenderOptions>(src.Gender, true),
+                null));
     }
 }

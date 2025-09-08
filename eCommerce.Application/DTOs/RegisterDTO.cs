@@ -11,7 +11,6 @@ namespace eCommerce.Application.DTOs;
 /// <param name="Password">The password of the user.</param>
 /// <param name="PersonName">The full name of the user.</param>
 /// <param name="Gender">The gender of the user.</param>
-[AdaptTo(typeof(ApplicationUser)), GenerateMapper]
 public record RegisterDTO(
     string Email,
     string Password,
