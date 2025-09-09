@@ -1,6 +1,4 @@
-﻿using eCommerce.Domain.Enums;
-
-namespace eCommerce.Domain.Entities;
+﻿namespace eCommerce.Domain.Entities;
 
 /// <summary>
 /// Represents an application user.
@@ -30,15 +28,14 @@ public class ApplicationUser
     /// <summary>
     /// Gets the gender of the user.
     /// </summary>
-    public string Gender { get; private set; }
+    public string? Gender { get; private set; }
 
     /// <summary>
     /// Creates a new user with the specified details.
     /// </summary>
-    public static ApplicationUser New(string email, string passwordHash, string personName, string gender)
+    public static ApplicationUser New(string email, string passwordHash, string personName, string? gender)
         => new()
         {
-            
             Id = Guid.NewGuid(),
             Email = email,
             PasswordHash = passwordHash,

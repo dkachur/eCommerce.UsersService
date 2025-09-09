@@ -12,10 +12,10 @@ namespace eCommerce.Application.DTOs;
 /// <param name="PersonName">The full name of the user.</param>
 /// <param name="Gender">The gender of the user.</param>
 /// <param name="Token">The access token for user account.</param>
-[AdaptFrom(typeof(ApplicationUser)), GenerateMapper]
+[AdaptFrom(typeof(ApplicationUser))]
 public record AuthenticationDTO(
     Guid Id,
-    string? Email,
-    string? PersonName,
-    GenderOptions Gender,
+    string Email,
+    string PersonName,
+    GenderOptions? Gender,
     string? Token);

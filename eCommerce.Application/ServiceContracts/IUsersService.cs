@@ -23,7 +23,7 @@ public interface IUsersService
     /// </summary>
     /// <param name="loginDto">The user login data.</param>
     /// <returns>
-    /// <see cref="Result.Ok{TValue}(TValue)"/> with <see cref="AuthenticationDTO"/> object 
+    /// <see cref="Result.Ok"/> with <see cref="AuthenticationDTO"/> object 
     /// A result containing an <see cref="AuthenticationDTO"/> with user data if login is successful;
     /// otherwise, a result containing an error.
     /// </returns>

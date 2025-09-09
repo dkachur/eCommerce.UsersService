@@ -11,7 +11,7 @@ public static class RegisterDTOExtensions
             dto.Email,
             hashedPassword,
             dto.PersonName,
-            dto.Gender.ToString());
+            dto.Gender?.ToString());
     }
 }
 

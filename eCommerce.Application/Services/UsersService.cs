@@ -3,6 +3,7 @@ using eCommerce.Application.Errors;
 using eCommerce.Application.Extensions;
 using eCommerce.Application.RepositoryContracts;
 using eCommerce.Application.ServiceContracts;
+using eCommerce.Domain.Entities;
 using FluentResults;
 
 namespace eCommerce.Application.Services;

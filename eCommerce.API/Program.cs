@@ -10,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 builder.Services.AddPostgres(builder.Configuration);
+builder.Services.AddFluentValidation();
 
 // Add controllers
 builder.Services.AddControllers()

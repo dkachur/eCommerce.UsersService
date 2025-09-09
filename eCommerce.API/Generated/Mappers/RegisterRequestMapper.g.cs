@@ -1,5 +1,7 @@
+using System;
 using eCommerce.API.DTOs;
 using eCommerce.Application.DTOs;
+using eCommerce.Domain.Enums;
 
 namespace eCommerce.API.DTOs
 {
@@ -7,7 +9,7 @@ namespace eCommerce.API.DTOs
     {
         public static RegisterDTO AdaptToRegisterDTO(this RegisterRequest p1)
         {
-            return p1 == null ? null : new RegisterDTO(p1.Email, p1.Password, p1.PersonName, p1.Gender) {};
+            return p1 == null ? null : new RegisterDTO(p1.Email, p1.Password, p1.PersonName, !string.IsNullOrEmpty(p1.Gender) ? (GenderOptions?)Enum.Parse<GenderOptions>(p1.Gender, true) : null);
         }
         public static RegisterDTO AdaptTo(this RegisterRequest p2, RegisterDTO p3)
         {
@@ -15,7 +17,7 @@ namespace eCommerce.API.DTOs
             {
                 return null;
             }
-            RegisterDTO result = new RegisterDTO(p2.Email, p2.Password, p2.PersonName, p2.Gender) {};
+            RegisterDTO result = new RegisterDTO(p2.Email, p2.Password, p2.PersonName, !string.IsNullOrEmpty(p2.Gender) ? (GenderOptions?)Enum.Parse<GenderOptions>(p2.Gender, true) : null);
             return result;
             
         }

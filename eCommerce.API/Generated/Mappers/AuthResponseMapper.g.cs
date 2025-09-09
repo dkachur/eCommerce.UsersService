@@ -7,7 +7,7 @@ namespace eCommerce.API.DTOs
     {
         public static AuthResponse AdaptToAuthResponse(this AuthenticationDTO p1)
         {
-            return p1 == null ? null : new AuthResponse(p1.Id, p1.Email, p1.PersonName, p1.Gender, p1.Token) {};
+            return p1 == null ? null : new AuthResponse(p1.Id, p1.Email, p1.PersonName, p1.Gender, p1.Token);
         }
         public static AuthResponse AdaptTo(this AuthenticationDTO p2, AuthResponse p3)
         {
@@ -15,7 +15,7 @@ namespace eCommerce.API.DTOs
             {
                 return null;
             }
-            AuthResponse result = new AuthResponse(p2.Id, p2.Email, p2.PersonName, p2.Gender, p2.Token) {};
+            AuthResponse result = new AuthResponse(p2.Id, p2.Email, p2.PersonName, p2.Gender, p2.Token);
             return result;
             
         }

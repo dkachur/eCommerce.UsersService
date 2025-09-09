@@ -8,32 +8,45 @@ namespace eCommerce.API.Extensions;
 
 public static class ResultExtensions
 {
-    public static IActionResult ToApiResult<T>(this Result<T> result)
+    /// <summary>
+    /// Converts the <see cref="Result"/> object from FluentResults to the corresponding <see cref="IActionResult"/>.
+    /// </summary>
+    /// <typeparam name="T">The type the result value.</typeparam>
+    /// <param name="result">The <see cref="Result"/> object.</param>
+    /// <param name="controller">The current controller.</param>
+    /// <returns><see cref="IActionResult"/> with the corresponding status code and response body.</returns>
+    public static IActionResult ToApiResult<T>(this Result<T> result, ControllerBase controller)
     {
         if (result.IsSuccess)
         {
             if (result.Value is AuthenticationDTO resultValue)
-                return new OkObjectResult(resultValue.AdaptToAuthResponse());
+                return controller.Ok(resultValue.AdaptToAuthResponse());
 
-            return new OkObjectResult(result.Value);
+            return controller.Ok(result.Value);
         }
 
-        return result.ToErrorResult();
+        return result.ToErrorResult(controller);
     }
 
-    private static IActionResult ToErrorResult<T>(this Result<T> result)
+    /// <summary>
+    /// Converts the <see cref="Result"/> object from FluentResults to the <see cref="IActionResult"/> with <see cref="ErrorResponse"/> as response body.
+    /// </summary>
+    /// <typeparam name="T">The type the result value.</typeparam>
+    /// <param name="result">The <see cref="Result"/> object containing errors.</param>
+    /// <param name="controller">The current controller.</param>
+    /// <returns><see cref="IActionResult"/> with the corresponding status code and response body containing error message.</returns>
+    private static IActionResult ToErrorResult<T>(this Result<T> result, ControllerBase controller)
     {
         var error = result.Errors.FirstOrDefault();
-        var errorRes = new ErrorResponse(error?.Message ?? "An unexpected error occurred.");
+        var errorMessages = result.Errors.Select(e => e.Message);
+        var details = errorMessages is null ? "An unexpected error occured." : string.Join('|', errorMessages);
+
 
         return error switch
         {
-            LoginError => new BadRequestObjectResult(errorRes),
-            RegisterError => new BadRequestObjectResult(errorRes),
-            _ => new ObjectResult(errorRes)
-            {
-                StatusCode = StatusCodes.Status500InternalServerError
-            }
+            LoginError => controller.Problem(detail: details, statusCode: 400),
+            RegisterError => controller.Problem(detail: details, statusCode: 400),
+            _ => controller.Problem(title: "An unexpected error occured.", detail: details, statusCode: 500)
         };
     }
 }

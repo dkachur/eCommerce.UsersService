@@ -24,7 +24,8 @@ internal class MapsterConfig : IRegister
                 src.Id,
                 src.Email,
                 src.PersonName,
-                Enum.Parse<GenderOptions>(src.Gender, true),
-                null));
+                src.Gender != null ? Enum.Parse<GenderOptions>(src.Gender, true) : null,
+                null))
+            .GenerateMapper(MapType.Map);
     }
 }

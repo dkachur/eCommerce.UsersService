@@ -1,6 +1,7 @@
 ﻿using eCommerce.API.DTOs;
 using eCommerce.API.Extensions;
 using eCommerce.Application.ServiceContracts;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace eCommerce.API.Controller;
@@ -13,10 +14,16 @@ namespace eCommerce.API.Controller;
 public class AuthController : ControllerBase
 {
     private readonly IUsersService _usersService;
+    private readonly IValidator<RegisterRequest> _registerValidator;
+    private readonly IValidator<LoginRequest> _loginValidator;
 
-    public AuthController(IUsersService usersService)
+    public AuthController(IUsersService usersService,
+        IValidator<RegisterRequest> registerValidator, 
+        IValidator<LoginRequest> loginValidator)
     {
         _usersService = usersService;
+        _registerValidator = registerValidator;
+        _loginValidator = loginValidator;
     }
 
     /// <summary>
@@ -28,11 +35,14 @@ public class AuthController : ControllerBase
     /// Returns a 200 OK response with authentication data if successful; otherwise, returns error.
     /// </returns>
     [HttpPost("register")]
-    public async Task<IActionResult> Register(RegisterRequest request)
+    public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
-        var result = await _usersService.Register(request.AdaptToRegisterDTO());
+        var validationResult = await _registerValidator.ValidateAsync(request);
+        if (!validationResult.IsValid)
+            return validationResult.ToValidationProblem(this);
         
-        return result.ToApiResult();
+        var result = await _usersService.Register(request.AdaptToRegisterDTO());
+        return result.ToApiResult(this);
     }
 
     /// <summary>
@@ -44,11 +54,14 @@ public class AuthController : ControllerBase
     /// Returns a 200 OK response with authentication data if successful; otherwise, returns error.
     /// </returns>
     [HttpPost("login")]
-    public async Task<IActionResult> Login(LoginRequest request)
+    public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
+        var validationResult = await _loginValidator.ValidateAsync(request);
+        if (!validationResult.IsValid)
+            return validationResult.ToValidationProblem(this);
+          
         var result = await _usersService.Login(request.AdaptToLoginDTO());
-
-        return result.ToApiResult();
+        return result.ToApiResult(this);
     }
 }
 
