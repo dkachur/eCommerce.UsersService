@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace eCommerce.API.Extensions;
 
+/// <summary>
+/// Etension class for <see cref="ValidationResult"/>.
+/// </summary>
 public static class ValidationResultExtensions
 {
     /// <summary>

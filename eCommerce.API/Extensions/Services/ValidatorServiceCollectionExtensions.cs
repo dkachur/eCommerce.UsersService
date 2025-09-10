@@ -1,7 +1,10 @@
 ﻿using FluentValidation;
 
-namespace eCommerce.API.Extensions;
+namespace eCommerce.API.Extensions.Services;
 
+/// <summary>
+/// Etension class for <see cref="IServiceCollection"/>.
+/// </summary>
 public static class ValidatorServiceCollectionExtensions
 {
     /// <summary>

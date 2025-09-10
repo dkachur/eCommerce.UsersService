@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>eCommerce.API</name>
+    </assembly>
+    <members>
+        <member name="T:eCommerce.API.Controller.AuthController">
+            <summary>
+            Handles user authentication operations such as registration and login.
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Controller.AuthController.#ctor(eCommerce.Application.ServiceContracts.IUsersService,FluentValidation.IValidator{eCommerce.API.DTOs.RegisterRequest},FluentValidation.IValidator{eCommerce.API.DTOs.LoginRequest})">
+            <summary>
+            Creates controller
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Controller.AuthController.Register(eCommerce.API.DTOs.RegisterRequest)">
+            <summary>
+            Registers a new user with the provided registration data.
+            </summary>
+            <param name="request">The registration request containing user details.</param>
+            <returns>
+            An <see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> containing the result of the registration operation.
+            Returns a 200 OK response with authentication data if successful; otherwise, returns error.
+            </returns>
+        </member>
+        <member name="M:eCommerce.API.Controller.AuthController.Login(eCommerce.API.DTOs.LoginRequest)">
+            <summary>
+            Authenticates a user with the provided login data.
+            </summary>
+            <param name="request">The login request containing email and password.</param>
+            <returns>
+            An <see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> containing the result of the login operation.
+            Returns a 200 OK response with authentication data if successful; otherwise, returns error.
+            </returns>
+        </member>
+        <member name="T:eCommerce.API.DTOs.AuthResponse">
+            <summary>
+            Represents the authorization response.
+            </summary>
+            <param name="Id">The ID of the user.</param>
+            <param name="Email">The email address of the user.</param>
+            <param name="PersonName">The person name of the user.</param>
+            <param name="Gender">The gender of the user.</param>
+            <param name="Token">The access token.</param>
+        </member>
+        <member name="M:eCommerce.API.DTOs.AuthResponse.#ctor(System.Guid,System.String,System.String,System.Nullable{eCommerce.Domain.Enums.GenderOptions},System.String)">
+            <summary>
+            Represents the authorization response.
+            </summary>
+            <param name="Id">The ID of the user.</param>
+            <param name="Email">The email address of the user.</param>
+            <param name="PersonName">The person name of the user.</param>
+            <param name="Gender">The gender of the user.</param>
+            <param name="Token">The access token.</param>
+        </member>
+        <member name="P:eCommerce.API.DTOs.AuthResponse.Id">
+            <summary>The ID of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.AuthResponse.Email">
+            <summary>The email address of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.AuthResponse.PersonName">
+            <summary>The person name of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.AuthResponse.Gender">
+            <summary>The gender of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.AuthResponse.Token">
+            <summary>The access token.</summary>
+        </member>
+        <member name="T:eCommerce.API.DTOs.ErrorResponse">
+            <summary>
+            Represents the error response with error message.
+            </summary>
+            <param name="Message">The error message.</param>
+        </member>
+        <member name="M:eCommerce.API.DTOs.ErrorResponse.#ctor(System.String)">
+            <summary>
+            Represents the error response with error message.
+            </summary>
+            <param name="Message">The error message.</param>
+        </member>
+        <member name="P:eCommerce.API.DTOs.ErrorResponse.Message">
+            <summary>The error message.</summary>
+        </member>
+        <member name="T:eCommerce.API.DTOs.LoginRequest">
+            <summary>
+            Represents the user login request.
+            </summary>
+            <param name="Email">The email address of the user.</param>
+            <param name="Password">The password of the user.</param>
+        </member>
+        <member name="M:eCommerce.API.DTOs.LoginRequest.#ctor(System.String,System.String)">
+            <summary>
+            Represents the user login request.
+            </summary>
+            <param name="Email">The email address of the user.</param>
+            <param name="Password">The password of the user.</param>
+        </member>
+        <member name="P:eCommerce.API.DTOs.LoginRequest.Email">
+            <summary>The email address of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.LoginRequest.Password">
+            <summary>The password of the user.</summary>
+        </member>
+        <member name="T:eCommerce.API.DTOs.RegisterRequest">
+            <summary>
+            Represents the user register request.
+            </summary>
+            <param name="Email">The email address of the user.</param>
+            <param name="Password">The password of the user.</param>
+            <param name="PersonName">The person name of the user.</param>
+            <param name="Gender">The gender of the user ("Male", "Female", "Other") or null/empty if unspecified.</param>
+        </member>
+        <member name="M:eCommerce.API.DTOs.RegisterRequest.#ctor(System.String,System.String,System.String,System.String)">
+            <summary>
+            Represents the user register request.
+            </summary>
+            <param name="Email">The email address of the user.</param>
+            <param name="Password">The password of the user.</param>
+            <param name="PersonName">The person name of the user.</param>
+            <param name="Gender">The gender of the user ("Male", "Female", "Other") or null/empty if unspecified.</param>
+        </member>
+        <member name="P:eCommerce.API.DTOs.RegisterRequest.Email">
+            <summary>The email address of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.RegisterRequest.Password">
+            <summary>The password of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.RegisterRequest.PersonName">
+            <summary>The person name of the user.</summary>
+        </member>
+        <member name="P:eCommerce.API.DTOs.RegisterRequest.Gender">
+            <summary>The gender of the user ("Male", "Female", "Other") or null/empty if unspecified.</summary>
+        </member>
+        <member name="T:eCommerce.API.Extensions.ResultExtensions">
+            <summary>
+            Extension class for <see cref="T:FluentResults.Result"/>.
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Extensions.ResultExtensions.ToApiResult``1(FluentResults.Result{``0},Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Converts the <see cref="T:FluentResults.Result"/> object from FluentResults to the corresponding <see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/>.
+            </summary>
+            <typeparam name="T">The type the result value.</typeparam>
+            <param name="result">The <see cref="T:FluentResults.Result"/> object.</param>
+            <param name="controller">The current controller.</param>
+            <returns><see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> with the corresponding status code and response body.</returns>
+        </member>
+        <member name="M:eCommerce.API.Extensions.ResultExtensions.ToErrorResult``1(FluentResults.Result{``0},Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Converts the <see cref="T:FluentResults.Result"/> object from FluentResults to the <see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> with <see cref="T:eCommerce.API.DTOs.ErrorResponse"/> as response body.
+            </summary>
+            <typeparam name="T">The type the result value.</typeparam>
+            <param name="result">The <see cref="T:FluentResults.Result"/> object containing errors.</param>
+            <param name="controller">The current controller.</param>
+            <returns><see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> with the corresponding status code and response body containing error message.</returns>
+        </member>
+        <member name="T:eCommerce.API.Extensions.Services.DatabaseServiceCollectionExtensions">
+            <summary>
+            Etension class for <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Extensions.Services.DatabaseServiceCollectionExtensions.AddPostgres(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            Adds postgres database connection to dependency injection container
+            </summary>
+            <param name="services">Service collection object to add services to.</param>
+            <param name="config">Configuration object to read connection string from.</param>
+            <returns><see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> object for chaining calls.</returns>
+        </member>
+        <member name="T:eCommerce.API.Extensions.Services.ValidatorServiceCollectionExtensions">
+            <summary>
+            Etension class for <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Extensions.Services.ValidatorServiceCollectionExtensions.AddFluentValidation(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Add FluentValidation validators to dependecy injection container and configures its culture.
+            </summary>
+            <param name="services">Service collection object to add services to.</param>
+            <returns><see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> object for chaining calls.</returns>
+        </member>
+        <member name="T:eCommerce.API.Extensions.ValidationResultExtensions">
+            <summary>
+            Etension class for <see cref="T:FluentValidation.Results.ValidationResult"/>.
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Extensions.ValidationResultExtensions.ToValidationProblem(FluentValidation.Results.ValidationResult,Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Retrieves errors from the <see cref="T:FluentValidation.Results.ValidationResult"/> and creates a <see cref="T:Microsoft.AspNetCore.Mvc.ProblemDetails"/> object with validation errors.
+            </summary>
+            <param name="validationResult">The validation result containing validation errors.</param>
+            <param name="controller">The current controller.</param>
+            <returns><see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> containing status code <see cref="F:Microsoft.AspNetCore.Http.StatusCodes.Status400BadRequest"/> and response body with errors.</returns>
+        </member>
+        <member name="T:eCommerce.API.MapsterConfig">
+            <summary>
+            Mapster configuration.
+            </summary>
+        </member>
+        <member name="T:eCommerce.API.Middlewares.ExceptionHandlingMiddleware">
+            <summary>
+            Middleware that handles unhandled exceptions during request processing.
+            Logs exception details and returns a 500 Internal Server Error response.
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Middlewares.ExceptionHandlingMiddleware.Invoke(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Invokes the middleware logic for the specified <paramref name="httpContext"/>.
+            Catches unhandled exceptions, logs them, and writes a 500 response.
+            </summary>
+            <param name="httpContext">The current HTTP context.</param>
+            <returns>A task representing the asynchronous operation.</returns>
+        </member>
+        <member name="T:eCommerce.API.Middlewares.ExceptionHandlingMiddlewareExtensions">
+            <summary>
+            Extension methods for registering <see cref="T:eCommerce.API.Middlewares.ExceptionHandlingMiddleware"/> in the pipeline.
+            </summary>
+        </member>
+        <member name="M:eCommerce.API.Middlewares.ExceptionHandlingMiddlewareExtensions.UseExceptionHandlingMiddleware(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Adds the <see cref="T:eCommerce.API.Middlewares.ExceptionHandlingMiddleware"/> to the application's request pipeline.
+            </summary>
+            <param name="builder">The application builder.</param>
+            <returns>The same application builder instance for chaining.</returns>
+        </member>
+    </members>
+</doc>

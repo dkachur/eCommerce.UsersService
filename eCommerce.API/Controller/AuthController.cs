@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace eCommerce.API.Controller;
 
 /// <summary>
-/// Handles user authentication operations such as registration and login
+/// Handles user authentication operations such as registration and login.
 /// </summary>
 [Route("api/[controller]")]
 [ApiController]
@@ -17,6 +17,9 @@ public class AuthController : ControllerBase
     private readonly IValidator<RegisterRequest> _registerValidator;
     private readonly IValidator<LoginRequest> _loginValidator;
 
+    /// <summary>
+    /// Creates controller
+    /// </summary>
     public AuthController(IUsersService usersService,
         IValidator<RegisterRequest> registerValidator, 
         IValidator<LoginRequest> loginValidator)

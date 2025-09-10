@@ -6,6 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace eCommerce.API.Extensions;
 
+/// <summary>
+/// Extension class for <see cref="Result"/>.
+/// </summary>
 public static class ResultExtensions
 {
     /// <summary>
