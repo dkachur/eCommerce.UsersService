@@ -14,7 +14,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\eCommerce.Application\eCommerce.UsersService.Application.csproj" />
     <ProjectReference Include="..\eCommerce.UsersService.Application\eCommerce.UsersService.Application.csproj" />
   </ItemGroup>
 

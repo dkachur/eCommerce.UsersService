@@ -13,7 +13,6 @@ public static class DependencyInjection
     /// <returns><see cref="IServiceCollection"/> object for chaining calls.</returns>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        // TODO: Add services to the IoC container
         services.AddTransient<IUsersService, Services.UsersService>();
         services.AddTransient<IPasswordHasher, BcryptPasswordHasher>();
 

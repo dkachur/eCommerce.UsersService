@@ -47,14 +47,14 @@ public class ApplicationUser
     /// Reconstructs a user with the specified details (e.g., when loading from storage).
     /// </summary>
     public static ApplicationUser Restore(Guid id, string email, string passwordHash, string personName, string gender)
-    => new()
-    {
-        Id = id,
-        Email = email,
-        PasswordHash = passwordHash,
-        PersonName = personName,
-        Gender = gender
-    };
+        => new()
+        {
+            Id = id,
+            Email = email,
+            PasswordHash = passwordHash,
+            PersonName = personName,
+            Gender = gender
+        };
 
     /// <summary>
     /// Required by EF Core.
