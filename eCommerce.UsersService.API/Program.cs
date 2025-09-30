@@ -8,10 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add Application and Infrastructure services
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure();
-
-// Add Postgres database
-builder.Services.AddPostgres(builder.Configuration);
+builder.Services.AddInfrastructure(builder.Configuration);
 
 // Add FluentValidation validatiors to services
 builder.Services.AddFluentValidation();
