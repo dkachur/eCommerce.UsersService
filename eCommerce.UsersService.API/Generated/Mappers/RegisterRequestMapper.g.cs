@@ -3,7 +3,7 @@ using eCommerce.UsersService.API.DTOs;
 using eCommerce.UsersService.Application.DTOs;
 using eCommerce.UsersService.Domain.Enums;
 
-namespace eCommerce.API.DTOs
+namespace eCommerce.UsersService.API.DTOs
 {
     public static partial class RegisterRequestMapper
     {

@@ -1,5 +1,4 @@
-﻿using eCommerce.API.DTOs;
-using eCommerce.UsersService.API.DTOs;
+﻿using eCommerce.UsersService.API.DTOs;
 using eCommerce.UsersService.Application.DTOs;
 using eCommerce.UsersService.Application.Errors;
 using FluentResults;
@@ -23,8 +22,11 @@ public static class ResultExtensions
     {
         if (result.IsSuccess)
         {
-            if (result.Value is AuthenticationDTO resultValue)
-                return controller.Ok(resultValue.AdaptToAuthResponse());
+            if (result.Value is AuthenticationDTO authDto)
+                return controller.Ok(authDto.AdaptToAuthResponse());
+
+            if (result.Value is UserDTO userDto)
+                return controller.Ok(userDto.AdaptToUserResponse());
 
             return controller.Ok(result.Value);
         }
@@ -45,11 +47,11 @@ public static class ResultExtensions
         var errorMessages = result.Errors.Select(e => e.Message);
         var details = errorMessages is null ? "An unexpected error occured." : string.Join('|', errorMessages);
 
-
         return error switch
         {
             LoginError => controller.Problem(detail: details, statusCode: 400),
             RegisterError => controller.Problem(detail: details, statusCode: 400),
+            UserNotFoundError => controller.Problem(detail: details, statusCode: 404),
             _ => controller.Problem(title: "An unexpected error occured.", detail: details, statusCode: 500)
         };
     }

@@ -1,7 +1,7 @@
 using eCommerce.UsersService.API.DTOs;
 using eCommerce.UsersService.Application.DTOs;
 
-namespace eCommerce.API.DTOs
+namespace eCommerce.UsersService.API.DTOs
 {
     public static partial class AuthResponseMapper
     {

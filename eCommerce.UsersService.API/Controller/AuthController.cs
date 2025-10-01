@@ -1,5 +1,4 @@
-﻿using eCommerce.API.DTOs;
-using eCommerce.UsersService.API.DTOs;
+﻿using eCommerce.UsersService.API.DTOs;
 using eCommerce.UsersService.API.Extensions;
 using eCommerce.UsersService.Application.ServiceContracts;
 using FluentValidation;
@@ -19,7 +18,7 @@ public class AuthController : ControllerBase
     private readonly IValidator<LoginRequest> _loginValidator;
 
     /// <summary>
-    /// Creates controller
+    /// Creates controller.
     /// </summary>
     public AuthController(IUsersService usersService,
         IValidator<RegisterRequest> registerValidator, 

@@ -11,7 +11,7 @@
         </member>
         <member name="M:eCommerce.UsersService.API.Controller.AuthController.#ctor(eCommerce.UsersService.Application.ServiceContracts.IUsersService,FluentValidation.IValidator{eCommerce.UsersService.API.DTOs.RegisterRequest},FluentValidation.IValidator{eCommerce.UsersService.API.DTOs.LoginRequest})">
             <summary>
-            Creates controller
+            Creates controller.
             </summary>
         </member>
         <member name="M:eCommerce.UsersService.API.Controller.AuthController.Register(eCommerce.UsersService.API.DTOs.RegisterRequest)">
@@ -33,6 +33,23 @@
             An <see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> containing the result of the login operation.
             Returns a 200 OK response with authentication data if successful; otherwise, returns error.
             </returns>
+        </member>
+        <member name="T:eCommerce.UsersService.API.Controller.UsersController">
+            <summary>
+            Handles users related operations.
+            </summary>
+        </member>
+        <member name="M:eCommerce.UsersService.API.Controller.UsersController.#ctor(eCommerce.UsersService.Application.ServiceContracts.IUsersService)">
+            <summary>
+            Creates controller.
+            </summary>
+        </member>
+        <member name="M:eCommerce.UsersService.API.Controller.UsersController.Get(System.Guid)">
+            <summary>
+            Retrieves a user with the specified id.
+            </summary>
+            <param name="userId">The unique identifier of the user.</param>
+            <returns>The user information if found; otherwise, error response.</returns>
         </member>
         <member name="T:eCommerce.UsersService.API.DTOs.AuthResponse">
             <summary>
@@ -156,19 +173,6 @@
             <param name="result">The <see cref="T:FluentResults.Result"/> object containing errors.</param>
             <param name="controller">The current controller.</param>
             <returns><see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> with the corresponding status code and response body containing error message.</returns>
-        </member>
-        <member name="T:eCommerce.UsersService.API.Extensions.Services.DatabaseServiceCollectionExtensions">
-            <summary>
-            Etension class for <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.
-            </summary>
-        </member>
-        <member name="M:eCommerce.UsersService.API.Extensions.Services.DatabaseServiceCollectionExtensions.AddPostgres(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
-            <summary>
-            Adds postgres database connection to dependency injection container
-            </summary>
-            <param name="services">Service collection object to add services to.</param>
-            <param name="config">Configuration object to read connection string from.</param>
-            <returns><see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> object for chaining calls.</returns>
         </member>
         <member name="T:eCommerce.UsersService.API.Extensions.Services.ValidatorServiceCollectionExtensions">
             <summary>
