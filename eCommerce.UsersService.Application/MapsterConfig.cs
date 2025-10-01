@@ -27,5 +27,8 @@ internal class MapsterConfig : IRegister
                 src.Gender != null ? Enum.Parse<GenderOptions>(src.Gender, true) : null,
                 null))
             .GenerateMapper(MapType.Map);
+
+        config.NewConfig<ApplicationUser, UserDTO>()
+            .Map(dest => dest.UserId, src => src.Id);
     }
 }

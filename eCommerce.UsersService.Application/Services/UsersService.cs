@@ -1,5 +1,5 @@
 ﻿using eCommerce.UsersService.Application.Errors;
-using eCommerce.Domain.Entities;
+using eCommerce.UsersService.Domain.Entities;
 using eCommerce.UsersService.Application.DTOs;
 using eCommerce.UsersService.Application.Extensions;
 using eCommerce.UsersService.Application.RepositoryContracts;
@@ -43,6 +43,15 @@ internal class UsersService : IUsersService
             return Result.Fail<AuthenticationDTO>(new RegisterError("Registration failed."));
 
         return Result.Ok(addedUser.AdaptToAuthenticationDTO());
+    }
+
+    public async Task<Result<UserDTO>> GetUser(Guid userId)
+    {
+        var user = await _usersRepo.GetUser(userId);
+        if (user is null)
+            return Result.Fail<UserDTO>(UserNotFoundError.WithId(userId));
+
+        return Result.Ok(user.AdaptToUserDTO());
     }
 }
 

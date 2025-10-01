@@ -23,10 +23,19 @@ public interface IUsersService
     /// </summary>
     /// <param name="loginDto">The user login data.</param>
     /// <returns>
-    /// <see cref="Result.Ok"/> with <see cref="AuthenticationDTO"/> object 
     /// A result containing an <see cref="AuthenticationDTO"/> with user data if login is successful;
     /// otherwise, a result containing an error.
     /// </returns>
     Task<Result<AuthenticationDTO>> Login(LoginDTO loginDto);
+
+    /// <summary>
+    /// Retrieves a user with specified id.
+    /// </summary>
+    /// <param name="userId">The unique identifier of the user.</param>
+    /// <returns>
+    /// A result containing an <see cref="UserDTO"/> with user data if found;
+    /// otherwise, a result containing an error.
+    /// </returns>
+    Task<Result<UserDTO>> GetUser(Guid userId);
 }
 

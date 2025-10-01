@@ -3,7 +3,7 @@ using eCommerce.UsersService.Application.DTOs;
 using eCommerce.UsersService.Domain.Entities;
 using eCommerce.UsersService.Domain.Enums;
 
-namespace eCommerce.Domain.Entities
+namespace eCommerce.UsersService.Domain.Entities
 {
     public static partial class ApplicationUserMapper
     {

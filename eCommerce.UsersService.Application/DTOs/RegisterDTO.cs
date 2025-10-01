@@ -1,4 +1,4 @@
-﻿using eCommerce.Domain.Entities;
+﻿using eCommerce.UsersService.Domain.Entities;
 using eCommerce.UsersService.Domain.Enums;
 using Mapster;
 
