@@ -35,5 +35,16 @@ public class UsersRepository : IUsersRepository
         var user = await _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, new { Email = email });
         return user;
     }
+
+    public async Task<ApplicationUser?> GetUser(Guid userId)
+    {
+        string query = """
+            SELECT * FROM public.users
+            WHERE id=@UserId
+            """;
+
+        var user = await _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, new { UserId = userId });
+        return user;
+    }
 }
 
