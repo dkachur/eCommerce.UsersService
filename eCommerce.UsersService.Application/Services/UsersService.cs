@@ -19,9 +19,9 @@ internal class UsersService : IUsersService
         _passwordHasher = passwordHasher;
     }
 
-    public async Task<Result<AuthenticationDTO>> Login(LoginDTO loginDto)
+    public async Task<Result<AuthenticationDTO>> LoginAsync(LoginDTO loginDto)
     {
-        var user = await _usersRepo.GetUser(loginDto.Email);
+        var user = await _usersRepo.GetUserAsync(loginDto.Email);
 
         if (user is null)
             return Result.Fail<AuthenticationDTO>(new LoginError("Email is invalid."));
@@ -33,11 +33,11 @@ internal class UsersService : IUsersService
         return Result.Ok(user.AdaptToAuthenticationDTO());
     }
 
-    public async Task<Result<AuthenticationDTO>> Register(RegisterDTO registerDto)
+    public async Task<Result<AuthenticationDTO>> RegisterAsync(RegisterDTO registerDto)
     {
         string passHash = _passwordHasher.Hash(registerDto.Password);
         var user = registerDto.ToApplicationUser(passHash);
-        var addedUser = await _usersRepo.AddUser(user);
+        var addedUser = await _usersRepo.AddUserAsync(user);
 
         if (addedUser is null)
             return Result.Fail<AuthenticationDTO>(new RegisterError("Registration failed."));
@@ -45,13 +45,19 @@ internal class UsersService : IUsersService
         return Result.Ok(addedUser.AdaptToAuthenticationDTO());
     }
 
-    public async Task<Result<UserDTO>> GetUser(Guid userId)
+    public async Task<Result<UserDTO>> GetUserAsync(Guid userId)
     {
-        var user = await _usersRepo.GetUser(userId);
+        var user = await _usersRepo.GetUserAsync(userId);
         if (user is null)
             return Result.Fail<UserDTO>(UserNotFoundError.WithId(userId));
 
         return Result.Ok(user.AdaptToUserDTO());
+    }
+
+    public async Task<Result<List<UserDTO>>> GetUsersByIdsAsync(IEnumerable<Guid> userIds)
+    {
+        var users = await _usersRepo.GetUsersByIdsAsync(userIds);
+        return Result.Ok(users.AdaptToUserDTOList());
     }
 }
 

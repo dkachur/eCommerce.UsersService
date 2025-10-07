@@ -30,5 +30,8 @@ internal class MapsterConfig : IRegister
 
         config.NewConfig<ApplicationUser, UserDTO>()
             .Map(dest => dest.UserId, src => src.Id);
+
+        config.NewConfig<List<ApplicationUser>, List<UserDTO>>()
+            .GenerateMapper(MapType.Map);
     }
 }

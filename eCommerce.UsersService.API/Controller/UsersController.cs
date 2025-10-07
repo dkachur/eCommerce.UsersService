@@ -21,14 +21,26 @@ public class UsersController : ControllerBase
     }
 
     /// <summary>
-    /// Retrieves a user with the specified id.
+    /// Retrieves a user with the specified ID.
     /// </summary>
     /// <param name="userId">The unique identifier of the user.</param>
     /// <returns>The user information if found; otherwise, error response.</returns>
     [HttpGet("{userId:guid}")]
     public async Task<IActionResult> Get([FromRoute] Guid userId)
     {
-        var result = await _usersService.GetUser(userId);
+        var result = await _usersService.GetUserAsync(userId);
+        return result.ToApiResult(this);
+    }
+
+    /// <summary>
+    /// Retrieves users with the specified IDs.
+    /// </summary>
+    /// <param name="userIds">The unique identifiers of the users.</param>
+    /// <returns>The users information if found; otherwise, error response.</returns>
+    [HttpPost("by-ids")]
+    public async Task<IActionResult> GetByIds([FromBody] IEnumerable<Guid> userIds)
+    {
+        var result = await _usersService.GetUsersByIdsAsync(userIds);
         return result.ToApiResult(this);
     }
 }

@@ -16,7 +16,7 @@ public interface IUsersService
     /// A result containing an <see cref="AuthenticationDTO"/> with registered user data if successful;
     /// otherwise, a result containing an error.
     /// </returns>
-    Task<Result<AuthenticationDTO>> Register(RegisterDTO registerDto);
+    Task<Result<AuthenticationDTO>> RegisterAsync(RegisterDTO registerDto);
 
     /// <summary>
     /// Authenticates a user using the provided login data.
@@ -26,16 +26,26 @@ public interface IUsersService
     /// A result containing an <see cref="AuthenticationDTO"/> with user data if login is successful;
     /// otherwise, a result containing an error.
     /// </returns>
-    Task<Result<AuthenticationDTO>> Login(LoginDTO loginDto);
+    Task<Result<AuthenticationDTO>> LoginAsync(LoginDTO loginDto);
 
     /// <summary>
-    /// Retrieves a user with specified id.
+    /// Retrieves a user with specified IDs.
     /// </summary>
     /// <param name="userId">The unique identifier of the user.</param>
     /// <returns>
     /// A result containing an <see cref="UserDTO"/> with user data if found;
     /// otherwise, a result containing an error.
     /// </returns>
-    Task<Result<UserDTO>> GetUser(Guid userId);
+    Task<Result<UserDTO>> GetUserAsync(Guid userId);
+
+    /// <summary>
+    /// Retrieves users with specified IDs.
+    /// </summary>
+    /// <param name="userIds">The unique identifiers of users to retrieve.</param>
+    /// <returns>
+    /// A result containing a list of <see cref="UserDTO"/> corresponding to the specified IDs;
+    /// otherwise, a result containing an error.
+    /// </returns>
+    Task<Result<List<UserDTO>>> GetUsersByIdsAsync(IEnumerable<Guid> userIds);
 }
 

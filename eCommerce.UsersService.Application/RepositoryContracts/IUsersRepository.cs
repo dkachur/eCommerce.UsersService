@@ -12,19 +12,26 @@ public interface IUsersRepository
     /// </summary>
     /// <param name="user"><see cref="ApplicationUser"/> to insert.</param>
     /// <returns>The <see cref="ApplicationUser"/> object if insertion is successful; otherwise <c>null</c>.</returns>
-    Task<ApplicationUser?> AddUser(ApplicationUser user);
+    Task<ApplicationUser?> AddUserAsync(ApplicationUser user);
 
     /// <summary>
-    /// Retrieves a application user object with specified email.
+    /// Retrieves an application user object with specified email.
     /// </summary>
     /// <param name="email">A user email address.</param>
     /// <returns>The <see cref="ApplicationUser"/> object if found; otherwise, <c>null</c>.</returns>
-    Task<ApplicationUser?> GetUser(string email);
+    Task<ApplicationUser?> GetUserAsync(string email);
 
     /// <summary>
-    /// Retrieves a application user object with specified id.
+    /// Retrieves an application user object with specified ID.
     /// </summary>
     /// <param name="userId">The unique identifier of the user.</param>
     /// <returns>The <see cref="ApplicationUser"/> object if found; otherwise, <c>null</c>.</returns>
-    Task<ApplicationUser?> GetUser(Guid userId);
+    Task<ApplicationUser?> GetUserAsync(Guid userId);
+
+    /// <summary>
+    /// Retrieves an application user objects with specified IDs.
+    /// </summary>
+    /// <param name="userIds">The unique identifiers of the users.</param>
+    /// <returns>The list of the <see cref="ApplicationUser"/> objects if found; otherwise, an empty list.</returns>
+    Task<List<ApplicationUser>> GetUsersByIdsAsync(IEnumerable<Guid> userIds);
 }

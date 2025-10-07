@@ -28,6 +28,9 @@ public static class ResultExtensions
             if (result.Value is UserDTO userDto)
                 return controller.Ok(userDto.AdaptToUserResponse());
 
+            if (result.Value is List<UserDTO> userDtos)
+                return controller.Ok(userDtos.AdaptToUserResponseList());
+
             return controller.Ok(result.Value);
         }
 

@@ -26,5 +26,8 @@ public class MapsterConfig : IRegister
                 src.PersonName,
                 src.Gender,
                 src.Token));
+
+        config.NewConfig<List<UserDTO>, List<UserResponse>>()
+            .GenerateMapper(MapType.Map);
     }
 }

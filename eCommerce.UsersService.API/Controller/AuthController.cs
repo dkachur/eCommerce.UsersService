@@ -44,7 +44,7 @@ public class AuthController : ControllerBase
         if (!validationResult.IsValid)
             return validationResult.ToValidationProblem(this);
         
-        var result = await _usersService.Register(request.AdaptToRegisterDTO());
+        var result = await _usersService.RegisterAsync(request.AdaptToRegisterDTO());
         return result.ToApiResult(this);
     }
 
@@ -63,7 +63,7 @@ public class AuthController : ControllerBase
         if (!validationResult.IsValid)
             return validationResult.ToValidationProblem(this);
           
-        var result = await _usersService.Login(request.AdaptToLoginDTO());
+        var result = await _usersService.LoginAsync(request.AdaptToLoginDTO());
         return result.ToApiResult(this);
     }
 }
