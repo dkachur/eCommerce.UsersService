@@ -7,7 +7,7 @@ public static class RegisterDTOExtensions
 {
     public static ApplicationUser ToApplicationUser(this RegisterDTO dto, string hashedPassword)
     {
-        return ApplicationUser.New(
+        return ApplicationUser.NewInternal(
             dto.Email,
             hashedPassword,
             dto.PersonName,

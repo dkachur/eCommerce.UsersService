@@ -1,4 +1,5 @@
-﻿using eCommerce.UsersService.API.DTOs;
+﻿using eCommerce.UsersService.API.Controller;
+using eCommerce.UsersService.API.DTOs;
 using eCommerce.UsersService.Application.DTOs;
 using eCommerce.UsersService.Application.Errors;
 using FluentResults;
@@ -31,6 +32,24 @@ public static class ResultExtensions
             if (result.Value is List<UserDTO> userDtos)
                 return controller.Ok(userDtos.AdaptToUserResponseList());
 
+            if (result.Value is SyncUserResultDTO syncResult)
+            {
+                switch (syncResult.Status)
+                {
+                    case SyncResultStatus.Created:
+                        return controller.CreatedAtAction(
+                            nameof(UsersController.Get),
+                            new { userId = syncResult.User.UserId },
+                            syncResult.User.AdaptToUserResponse());
+                    case SyncResultStatus.Updated:
+                        return controller.Ok(syncResult.User.AdaptToUserResponse());
+                    case SyncResultStatus.Unchanged:
+                        return controller.NoContent();
+                    default:
+                        break;
+                }
+            }
+
             return controller.Ok(result.Value);
         }
 
@@ -43,8 +62,8 @@ public static class ResultExtensions
     /// <typeparam name="T">The type the result value.</typeparam>
     /// <param name="result">The <see cref="Result"/> object containing errors.</param>
     /// <param name="controller">The current controller.</param>
-    /// <returns><see cref="IActionResult"/> with the corresponding status code and response body containing error message.</returns>
-    private static IActionResult ToErrorResult<T>(this Result<T> result, ControllerBase controller)
+    /// <returns><see cref="ObjectResult"/> with the corresponding status code and response body containing error message.</returns>
+    private static ObjectResult ToErrorResult<T>(this Result<T> result, ControllerBase controller)
     {
         var error = result.Errors.FirstOrDefault();
         var errorMessages = result.Errors.Select(e => e.Message);
@@ -55,6 +74,9 @@ public static class ResultExtensions
             LoginError => controller.Problem(detail: details, statusCode: 400),
             RegisterError => controller.Problem(detail: details, statusCode: 400),
             UserNotFoundError => controller.Problem(detail: details, statusCode: 404),
+            UserAlreadyExistsError => controller.Problem(detail: details, statusCode: 400),
+            UserRegisteredUsingLocalError => controller.Problem(detail: details, statusCode: 409),
+            PersistenceError => controller.Problem(detail: details, statusCode: 500),
             _ => controller.Problem(title: "An unexpected error occured.", detail: details, statusCode: 500)
         };
     }
