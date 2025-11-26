@@ -1,4 +1,6 @@
-﻿namespace eCommerce.UsersService.API.Middlewares;
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace eCommerce.UsersService.API.Middlewares;
 
 /// <summary>
 /// Middleware that handles unhandled exceptions during request processing.
@@ -39,7 +41,13 @@ public class ExceptionHandlingMiddleware
                     ex.InnerException.Message);
 
             httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            await httpContext.Response.WriteAsync($"{ex.GetType()}: {ex.Message}");
+            var response = new ProblemDetails()
+            {
+                Title = "An unhandled exception occurred",
+                Detail = ex.Message,
+                Status = 500
+            };
+            await httpContext.Response.WriteAsJsonAsync(response);
         }
     }
 }

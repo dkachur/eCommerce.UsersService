@@ -39,7 +39,7 @@
             Handles users related operations.
             </summary>
         </member>
-        <member name="M:eCommerce.UsersService.API.Controller.UsersController.#ctor(eCommerce.UsersService.Application.ServiceContracts.IUsersService)">
+        <member name="M:eCommerce.UsersService.API.Controller.UsersController.#ctor(eCommerce.UsersService.Application.ServiceContracts.IUsersService,FluentValidation.IValidator{eCommerce.UsersService.API.DTOs.SyncExternalUserRequest})">
             <summary>
             Creates controller.
             </summary>
@@ -57,6 +57,18 @@
             </summary>
             <param name="userIds">The unique identifiers of the users.</param>
             <returns>The users information if found; otherwise, error response.</returns>
+        </member>
+        <member name="M:eCommerce.UsersService.API.Controller.UsersController.SyncExternalUser(eCommerce.UsersService.API.DTOs.SyncExternalUserRequest)">
+            <summary>
+            Synchronizes external user information.
+            </summary>
+            <param name="externalUser">The request containing information about external user.</param>
+            <returns>
+            The user information with status code 201 Created if external user is new.
+            The 204 No Content if user information is up to date.
+            The user information with status code 200 Ok if user was updated.
+            The error response if request is invalid.
+            </returns>
         </member>
         <member name="T:eCommerce.UsersService.API.DTOs.AuthResponse">
             <summary>
@@ -179,7 +191,7 @@
             <typeparam name="T">The type the result value.</typeparam>
             <param name="result">The <see cref="T:FluentResults.Result"/> object containing errors.</param>
             <param name="controller">The current controller.</param>
-            <returns><see cref="T:Microsoft.AspNetCore.Mvc.IActionResult"/> with the corresponding status code and response body containing error message.</returns>
+            <returns><see cref="T:Microsoft.AspNetCore.Mvc.ObjectResult"/> with the corresponding status code and response body containing error message.</returns>
         </member>
         <member name="T:eCommerce.UsersService.API.Extensions.Services.ValidatorServiceCollectionExtensions">
             <summary>

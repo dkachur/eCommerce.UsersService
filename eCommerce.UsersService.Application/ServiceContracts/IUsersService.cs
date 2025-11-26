@@ -47,5 +47,15 @@ public interface IUsersService
     /// otherwise, a result containing an error.
     /// </returns>
     Task<Result<List<UserDTO>>> GetUsersByIdsAsync(IEnumerable<Guid> userIds);
+
+    /// <summary>
+    /// Syncs external user.
+    /// </summary>
+    /// <param name="externalUser">The DTO containing details about external user account.</param>
+    /// <returns>
+    /// A result containing an <see cref="SyncUserResultDTO"/> with user data and sync result status if operation is successful;
+    /// otherwise, a result containing an error.
+    /// </returns>
+    Task<Result<SyncUserResultDTO>> SyncExternalUserAsync(SyncExternalUserDTO externalUser);
 }
 
