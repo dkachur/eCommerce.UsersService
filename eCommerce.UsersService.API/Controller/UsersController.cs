@@ -1,5 +1,7 @@
-﻿using eCommerce.UsersService.API.Extensions;
+﻿using eCommerce.UsersService.API.DTOs;
+using eCommerce.UsersService.API.Extensions;
 using eCommerce.UsersService.Application.ServiceContracts;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 namespace eCommerce.UsersService.API.Controller;
 
@@ -11,13 +13,15 @@ namespace eCommerce.UsersService.API.Controller;
 public class UsersController : ControllerBase
 {
     private readonly IUsersService _usersService;
+    private readonly IValidator<SyncExternalUserRequest> _syncExternalValidator;
 
     /// <summary>
     /// Creates controller.
     /// </summary>
-    public UsersController(IUsersService usersService)
+    public UsersController(IUsersService usersService, IValidator<SyncExternalUserRequest> syncExternalValidator)
     {
         _usersService = usersService;
+        _syncExternalValidator = syncExternalValidator;
     }
 
     /// <summary>
@@ -41,6 +45,27 @@ public class UsersController : ControllerBase
     public async Task<IActionResult> GetByIds([FromBody] IEnumerable<Guid> userIds)
     {
         var result = await _usersService.GetUsersByIdsAsync(userIds);
+        return result.ToApiResult(this);
+    }
+
+    /// <summary>
+    /// Synchronizes external user information.
+    /// </summary>
+    /// <param name="externalUser">The request containing information about external user.</param>
+    /// <returns>
+    /// The user information with status code 201 Created if external user is new.
+    /// The 204 No Content if user information is up to date.
+    /// The user information with status code 200 Ok if user was updated.
+    /// The error response if request is invalid.
+    /// </returns>
+    [HttpPost("sync")]
+    public async Task<IActionResult> SyncExternalUser([FromBody] SyncExternalUserRequest externalUser)
+    {
+        var validationResult = await _syncExternalValidator.ValidateAsync(externalUser);
+        if (!validationResult.IsValid)
+            return validationResult.ToValidationProblem(this);
+
+        var result = await _usersService.SyncExternalUserAsync(externalUser.AdaptToSyncExternalUserDTO());
         return result.ToApiResult(this);
     }
 }

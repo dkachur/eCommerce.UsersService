@@ -1,4 +1,5 @@
-﻿using eCommerce.UsersService.Domain.Entities;
+﻿using eCommerce.UsersService.Application.DTOs;
+using eCommerce.UsersService.Domain.Entities;
 
 namespace eCommerce.UsersService.Application.RepositoryContracts;
 
@@ -34,4 +35,19 @@ public interface IUsersRepository
     /// <param name="userIds">The unique identifiers of the users.</param>
     /// <returns>The list of the <see cref="ApplicationUser"/> objects if found; otherwise, an empty list.</returns>
     Task<List<ApplicationUser>> GetUsersByIdsAsync(IEnumerable<Guid> userIds);
+
+    /// <summary>
+    /// Retrieves an application user objects with specified ID or email address.
+    /// </summary>
+    /// <param name="id">The unique identifier of the user.</param>
+    /// <param name="email">The email of the user.</param>
+    /// <returns>The list of the <see cref="ApplicationUser"/> objects if found; otherwise, an empty list.</returns>
+    Task<List<ApplicationUser>> GetUsersByIdOrEmail(Guid id, string email);
+
+    /// <summary>
+    /// Updates an external application user object with specified ID and email address.
+    /// </summary>
+    /// <param name="user">The external user to update.</param>
+    /// <returns>The flag indicating whether external user was updated or not.</returns>
+    Task<bool> UpdateExternalUser(ApplicationUser user);
 }

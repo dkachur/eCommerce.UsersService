@@ -19,6 +19,8 @@ public class MapsterConfig : IRegister
                 src.PersonName,
                 !string.IsNullOrEmpty(src.Gender) ? Enum.Parse<GenderOptions>(src.Gender, true) : null));
 
+        config.NewConfig<SyncExternalUserRequest, SyncExternalUserDTO>();
+
         config.NewConfig<AuthenticationDTO, AuthResponse>()
             .ConstructUsing(src => new AuthResponse(
                 src.Id,

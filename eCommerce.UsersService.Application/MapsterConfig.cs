@@ -13,11 +13,18 @@ internal class MapsterConfig : IRegister
     public void Register(TypeAdapterConfig config)
     {
         config.NewConfig<RegisterDTO, ApplicationUser>()
-            .MapWith(src => ApplicationUser.New(
+            .MapWith(src => ApplicationUser.NewInternal(
                 src.Email,
                 src.Password,
                 src.PersonName,
                 src.Gender.ToString()));
+
+        config.NewConfig<SyncExternalUserDTO, ApplicationUser>()
+            .MapWith(src => ApplicationUser.NewExternal(
+                src.Id,
+                src.AuthProvider,
+                src.Email,
+                src.PersonName));
 
         config.NewConfig<ApplicationUser, AuthenticationDTO>()
             .ConstructUsing(src => new AuthenticationDTO(
